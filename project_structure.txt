@@ -1,0 +1,148 @@
+晶体生成模型GUI项目结构
+================================
+
+📁 crystal_generation_gui/
+├── 📄 main.py                    # 主应用程序文件
+├── 📄 config.py                  # 配置文件
+├── 📄 run.py                     # 启动脚本
+├── 📄 requirements.txt            # 依赖包列表
+├── 📄 README.md                  # 项目说明文档
+├── 📄 mattergen_integration.py   # MatterGen模型集成示例
+├── 📄 test_gui.py               # GUI测试脚本
+├── 📄 project_structure.txt      # 项目结构说明
+├── 📁 docs/                     # 文档目录
+│   ├── 📄 user_manual.md        # 用户手册
+│   ├── 📄 developer_guide.md    # 开发者指南
+│   └── 📄 api_reference.md      # API参考文档
+├── 📁 examples/                  # 示例目录
+│   ├── 📄 basic_usage.py        # 基本使用示例
+│   ├── 📄 advanced_features.py  # 高级功能示例
+│   └── 📄 sample_structures/    # 示例结构文件
+├── 📁 tests/                    # 测试目录
+│   ├── 📄 test_model_loader.py  # 模型加载测试
+│   ├── 📄 test_generation.py    # 材料生成测试
+│   ├── 📄 test_evaluation.py    # 模型评估测试
+│   └── 📄 test_visualization.py # 可视化测试
+├── 📁 resources/                 # 资源目录
+│   ├── 📁 icons/               # 图标文件
+│   ├── 📁 styles/              # 样式文件
+│   └── 📁 templates/           # 模板文件
+└── 📁 output/                   # 输出目录
+    ├── 📁 structures/          # 生成的结构文件
+    ├── 📁 visualizations/      # 可视化结果
+    └── 📁 logs/                # 日志文件
+
+文件说明
+========
+
+核心文件:
+- main.py: 主应用程序，包含所有GUI模块
+- config.py: 配置文件，包含设置、常量和默认值
+- run.py: 启动脚本，包含依赖检查和错误处理
+
+文档文件:
+- README.md: 项目说明和使用指南
+- requirements.txt: Python依赖包列表
+
+集成文件:
+- mattergen_integration.py: MatterGen模型集成示例
+- test_gui.py: GUI功能测试脚本
+
+模块说明
+========
+
+1. 模型加载模块 (ModelLoaderWidget)
+   - 支持预训练模型和本地模型加载
+   - 提供9种预训练模型选择
+   - 实时状态显示和错误处理
+
+2. 材料生成模块 (MaterialGenerationWidget)
+   - 批量设置控制
+   - 条件生成支持
+   - 扩散引导因子调整
+   - 实时进度监控
+
+3. 模型评估模块 (ModelEvaluationWidget)
+   - 结构弛豫选项
+   - 多种结构匹配器
+   - 评估结果表格显示
+   - 结果保存和导出
+
+4. 数据保存模块 (DataSaveWidget)
+   - 输出路径选择
+   - 多种保存格式支持
+   - 轨迹文件保存选项
+
+5. 结果可视化模块 (VisualizationWidget)
+   - 3D晶体结构可视化
+   - 支持.cif/.xyz格式
+   - 可配置的可视化选项
+
+技术特点
+========
+
+- 现代化UI设计: 使用PyQt5构建，界面美观易用
+- 模块化架构: 各功能模块独立，便于维护和扩展
+- 多线程支持: 长时间操作在后台线程执行，不阻塞界面
+- 实时反馈: 进度条和状态更新提供实时反馈
+- 错误处理: 完善的错误处理和用户提示
+- 配置管理: 集中的配置管理和默认值设置
+- 测试覆盖: 完整的单元测试和集成测试
+
+安装和使用
+==========
+
+1. 安装依赖:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+2. 启动应用程序:
+   ```bash
+   python run.py
+   # 或者
+   python main.py
+   ```
+
+3. 运行测试:
+   ```bash
+   python test_gui.py
+   ```
+
+4. 交互式测试:
+   ```bash
+   python test_gui.py --interactive
+   ```
+
+扩展开发
+========
+
+1. 添加新的模型类型:
+   - 在config.py中添加模型配置
+   - 在ModelLoaderWidget中添加UI元素
+
+2. 添加新的评估指标:
+   - 在ModelEvaluationWidget中添加新的评估选项
+   - 更新评估结果显示
+
+3. 添加新的可视化功能:
+   - 在VisualizationWidget中添加新的可视化选项
+   - 集成第三方可视化库
+
+4. 添加模型训练功能:
+   - 创建新的TrainingWidget模块
+   - 集成训练框架和参数配置
+
+注意事项
+========
+
+1. 确保Python版本 >= 3.7
+2. 安装所有必要的依赖包
+3. 确保有足够的磁盘空间用于保存生成的结构文件
+4. 大型模型加载可能需要较长时间
+5. 建议在性能较好的计算机上运行
+
+许可证
+======
+
+本项目采用MIT许可证，详见LICENSE文件。 
